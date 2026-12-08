@@ -6,7 +6,7 @@
 
 ## D0 — Limited offline laboratory deliverable
 
-Status: standalone synthetic battery display example complete. The original firmware project is not complete, and no firmware implementation has been performed on this branch.
+Status: standalone synthetic battery display example complete. Two Spanish battery-setting labels have been corrected; no radio behavior has been changed. The original firmware project is not complete.
 
 Repository instructions reviewed: AGENTS.md, CLAUDE.md, FORKING.md, docs/CLEANROOM.md and docs/dev/building.md. Preserve upstream license and attribution notices.
 
@@ -47,8 +47,19 @@ The example has five test methods, including five invalid-input subcases. Upstre
 - No access-control bypass, unknown-key recovery, or covert interception.
 - A qualified operator must independently approve any physical laboratory assessment.
 - The example cannot establish transmission inhibition or hardware safety.
-- Firmware flash and RAM deltas are unmeasured. No firmware source files changed.
-- Baseline firmware compilation and hardware validation remain unverified.
+- Firmware flash and RAM deltas are unmeasured. The only firmware-tree change is the Spanish translation catalog.
+- The translation revision passed the upstream CI firmware jobs and host tests. Physical hardware validation and the exact memory delta remain unverified.
 - The supplied work order ends during section 16; section 17 is absent.
 
-The standalone example is HOST-VERIFIED through CI. The original project's D0 is not complete. No binary has been produced or approved for installation. Pull request #1 remains separate from main.
+The standalone example is HOST-VERIFIED through CI. The original project's D0 is not complete. No binary has been approved for installation. Pull request #1 remains separate from main.
+
+## Translation verification
+
+Revision: `1aaa38654013590eff7143152fa4ba269e6026e7`.
+
+- `core/ui/lang/es.po`: two Spanish battery-related setting labels corrected; no behavior changes.
+- PR tests run 47985430223: success. The upstream host unit-test step with ASan and UBSan, bench-tool build step, UI gallery step, Arm and C-SKY firmware build steps, and Python/license checks report success. Release packaging was skipped.
+- UI gallery run 47985430230: success. Actual Spanish text fit on the physical display has not been verified.
+- Synthetic example run 47985430632: success.
+
+This closes the limited offline example and records the translation evidence. It does not complete the original D0 or certify hardware safety. No release or merge has been performed.
