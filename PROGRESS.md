@@ -4,57 +4,51 @@
 
 # PROGRESS
 
-## D0 — Baseline and laboratory scope (2026-12-08)
+## D0 — Limited offline laboratory deliverable
 
-Status: standalone synthetic display example verified in CI; firmware implementation not started.
+Status: standalone synthetic battery display example complete. The original firmware project is not complete, and no firmware implementation has been performed on this branch.
 
-Repository access and write permissions confirmed. AGENTS.md, CLAUDE.md, FORKING.md, docs/CLEANROOM.md and docs/dev/building.md reviewed. Preserve upstream license and attribution notices. All development and documentation must follow the clean-room rules.
+Repository instructions reviewed: AGENTS.md, CLAUDE.md, FORKING.md, docs/CLEANROOM.md and docs/dev/building.md. Preserve upstream license and attribution notices.
 
-## Scope
+## Standalone example specification
 
-- Prevent accidental transmissions during controlled laboratory tests.
-- Validate the display and diagnostics against synthetic, non-personal test data.
-- Assess protocol compatibility using synthetic fixtures in an offline host test environment; do not collect third-party communications.
-- Use published cryptographic test vectors with known test keys only, independently of radio reception.
-- Do not implement access-control bypass, recovery of unknown keys, or covert interception.
+File: `lab/test_display_fixture.py`.
 
-## Acceptance and evidence
+Purpose: demonstrate deterministic formatting of fictional battery percentages without accessing physical hardware or external services. This is a host-only example, not a firmware display component.
 
-- Record the exact source revision, build configuration, test command and output for each verified result.
-- Keep firmware changes disabled until reviewed and tested. Do not treat a compilation as hardware validation.
-- Do not connect, flash or operate a physical radio as part of automated work.
-- Maintain separate HOST-VERIFIED and BENCH-REQUIRED labels; neither is currently a pass.
+| Input | Required output |
+| --- | --- |
+| None | Unknown |
+| 0 | 0% |
+| 100 | 100% |
+| Integer 1 to 99 | Decimal percentage string |
+| Negative, greater than 100, Boolean, string or float | ValueError |
+| Missing value after a valid value | Unknown, not the previous value |
 
-## Blockers
+The formatter is stateless. It uses no radio drivers, network APIs, or firmware imports. Automated testing requires only Python's standard library. It does not measure battery voltage, assess physical battery health, or prove any property of a radio.
 
-- Local repository checkout is unavailable in the execution environment; ARM toolchain not present. Baseline firmware build and upstream host test suite have not been run.
-- The supplied work order ends during section 16; the referenced section 17 is missing.
-- This branch contains documentation and an isolated host example. It is not a firmware release.
+Reproduction command: `python3 lab/test_display_fixture.py -v`.
 
-## CI baseline observation (2026-12-08)
+## Verified evidence
 
-- GitHub Actions was enabled by the repository owner.
-- Manual CI run 47977152463 on main: completed, skipped. Firmware, unit tests, and checks were all skipped. This is not a successful test result.
-- The upstream workflow uses a repository-level opt-in for GitHub CI. Its configuration has not been changed.
-- Pull request #1 is open as a documentation-only draft; no pull request workflow run was returned for commit 098bd396abdf9f0963d4989eb083435f9c8ed31c at the time of review.
+| Run | Commit | Result |
+| --- | --- | --- |
+| 47977152463 | a4b7d594 | Upstream CI skipped; not a pass |
+| 47980599507 | 3892db02 | Synthetic example passed |
+| 47980599391 | 3892db02 | Applicable Python and license checks passed |
+| 47981806885 | 9afb9144 | Synthetic example passed again |
+| 47981806784 | 9afb9144 | Applicable Python and license checks passed |
 
-## Offline test acceptance criteria
+The example has five test methods, including five invalid-input subcases. Upstream firmware compilation and upstream host unit tests were skipped in these pull request runs.
 
-Use synthetic display fixtures and mocked device interfaces only. Tests must run without radio hardware or external signals. Verify that missing data is displayed as unknown, that synthetic fixture state resets between cases, and that no network or physical-device interface is invoked. Use known expected values, record failures, and keep test outputs distinct from any hardware validation. The standalone battery display example has passed in CI; other acceptance criteria remain unverified.
+## Limits and safety
 
-## Verified CI evidence (2026-12-08)
+- Offline synthetic data only. No external signal collection, radio control, or physical device operation.
+- No access-control bypass, unknown-key recovery, or covert interception.
+- A qualified operator must independently approve any physical laboratory assessment.
+- The example cannot establish transmission inhibition or hardware safety.
+- Firmware flash and RAM deltas are unmeasured. No firmware source files changed.
+- Baseline firmware compilation and hardware validation remain unverified.
+- The supplied work order ends during section 16; section 17 is absent.
 
-- Source commit: 3892db02554d387f8776546075e6e6c1a7bee38f.
-- Synthetic battery display example, run 47980599507: success. Command: `python3 lab/test_display_fixture.py -v`. Five test methods cover missing, zero, full, invalid, and consecutive synthetic values.
-- PR tests, run 47980599391: success for applicable Python and license checks. Firmware compilation and upstream unit tests were skipped.
-- Flash and RAM deltas have not been measured. No firmware files were changed.
-
-## Laboratory safety acceptance requirements
-
-- Scope: offline host simulation only; no live radio input, personal communications, or physical device control.
-- No physical radio is connected during automated testing. The example must remain independent of radio drivers, serial ports, and network services.
-- A failed or unavailable safety check blocks physical testing; simulation results are never evidence of radio transmission safety.
-- Any future physical assessment must be separately approved and carried out by a qualified operator in an authorized test environment. No claim of transmission inhibition is made by this example.
-- Do not add access-control bypass, covert monitoring, or unknown-key recovery capabilities.
-
-Status: standalone example HOST-VERIFIED through CI; actual hardware behavior NOT VERIFIED. No binary is approved for installation.
+The standalone example is HOST-VERIFIED through CI. The original project's D0 is not complete. No binary has been produced or approved for installation. Pull request #1 remains separate from main.
