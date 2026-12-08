@@ -6,7 +6,7 @@
 
 ## D0 — Baseline and laboratory scope (2026-12-08)
 
-Status: documentation only; implementation not started.
+Status: standalone synthetic display example verified in CI; firmware implementation not started.
 
 Repository access and write permissions confirmed. AGENTS.md, CLAUDE.md, FORKING.md, docs/CLEANROOM.md and docs/dev/building.md reviewed. Preserve upstream license and attribution notices. All development and documentation must follow the clean-room rules.
 
@@ -27,9 +27,9 @@ Repository access and write permissions confirmed. AGENTS.md, CLAUDE.md, FORKING
 
 ## Blockers
 
-- Local repository checkout is unavailable in the execution environment; ARM toolchain not present. Baseline build, host tests and CI have not been run.
+- Local repository checkout is unavailable in the execution environment; ARM toolchain not present. Baseline firmware build and upstream host test suite have not been run.
 - The supplied work order ends during section 16; the referenced section 17 is missing.
-- This branch is documentation only, unverified by CI and not approved for merge or release.
+- This branch contains documentation and an isolated host example. It is not a firmware release.
 
 ## CI baseline observation (2026-12-08)
 
@@ -40,4 +40,21 @@ Repository access and write permissions confirmed. AGENTS.md, CLAUDE.md, FORKING
 
 ## Offline test acceptance criteria
 
-Use synthetic display fixtures and mocked device interfaces only. Tests must run without radio hardware or external signals. Verify that missing data is displayed as unknown, that synthetic fixture state resets between cases, and that no network or physical-device interface is invoked. Use known expected values, record failures, and keep test outputs distinct from any hardware validation. No such tests have been executed yet.
+Use synthetic display fixtures and mocked device interfaces only. Tests must run without radio hardware or external signals. Verify that missing data is displayed as unknown, that synthetic fixture state resets between cases, and that no network or physical-device interface is invoked. Use known expected values, record failures, and keep test outputs distinct from any hardware validation. The standalone battery display example has passed in CI; other acceptance criteria remain unverified.
+
+## Verified CI evidence (2026-12-08)
+
+- Source commit: 3892db02554d387f8776546075e6e6c1a7bee38f.
+- Synthetic battery display example, run 47980599507: success. Command: `python3 lab/test_display_fixture.py -v`. Five test methods cover missing, zero, full, invalid, and consecutive synthetic values.
+- PR tests, run 47980599391: success for applicable Python and license checks. Firmware compilation and upstream unit tests were skipped.
+- Flash and RAM deltas have not been measured. No firmware files were changed.
+
+## Laboratory safety acceptance requirements
+
+- Scope: offline host simulation only; no live radio input, personal communications, or physical device control.
+- No physical radio is connected during automated testing. The example must remain independent of radio drivers, serial ports, and network services.
+- A failed or unavailable safety check blocks physical testing; simulation results are never evidence of radio transmission safety.
+- Any future physical assessment must be separately approved and carried out by a qualified operator in an authorized test environment. No claim of transmission inhibition is made by this example.
+- Do not add access-control bypass, covert monitoring, or unknown-key recovery capabilities.
+
+Status: standalone example HOST-VERIFIED through CI; actual hardware behavior NOT VERIFIED. No binary is approved for installation.
