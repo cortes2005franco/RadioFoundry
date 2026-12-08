@@ -30,3 +30,14 @@ Repository access and write permissions confirmed. AGENTS.md, CLAUDE.md, FORKING
 - Local repository checkout is unavailable in the execution environment; ARM toolchain not present. Baseline build, host tests and CI have not been run.
 - The supplied work order ends during section 16; the referenced section 17 is missing.
 - This branch is documentation only, unverified by CI and not approved for merge or release.
+
+## CI baseline observation (2026-12-08)
+
+- GitHub Actions was enabled by the repository owner.
+- Manual CI run 47977152463 on main: completed, skipped. Firmware, unit tests, and checks were all skipped. This is not a successful test result.
+- The upstream workflow uses a repository-level opt-in for GitHub CI. Its configuration has not been changed.
+- Pull request #1 is open as a documentation-only draft; no pull request workflow run was returned for commit 098bd396abdf9f0963d4989eb083435f9c8ed31c at the time of review.
+
+## Offline test acceptance criteria
+
+Use synthetic display fixtures and mocked device interfaces only. Tests must run without radio hardware or external signals. Verify that missing data is displayed as unknown, that synthetic fixture state resets between cases, and that no network or physical-device interface is invoked. Use known expected values, record failures, and keep test outputs distinct from any hardware validation. No such tests have been executed yet.
