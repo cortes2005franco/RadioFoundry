@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The RadioFoundry Authors
+# Copyright (c) 2026 Franco Cortés
+name: Synthetic battery display example
+on:
+  pull_request:
+    paths:
+      - 'lab/test_display_fixture.py'
+      - '.github/workflows/lab-display-example.yml'
+permissions:
+  contents: read
+jobs:
+  display-example:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Run synthetic battery display tests
+        run: python3 lab/test_display_fixture.py -v

@@ -2335,7 +2335,7 @@ msgstr "Escanear"
 #: core/ui/ui_menus.c
 msgctxt "LABEL_BATTERY_SAVER"
 msgid "Battery saver"
-msgstr "Ahorro batería"
+msgstr "Ahorro de batería"
 
 #: core/ui/ui_menus.c
 msgctxt "CHAN_ROW_TUNE_TO"
@@ -4175,7 +4175,7 @@ msgstr "Apagado automático"
 #: core/ui/ui_menus.c
 msgctxt "SET_LABEL_LOW_BATTERY_WARNING"
 msgid "Low battery warning"
-msgstr "Aviso batería baja"
+msgstr "Aviso de batería baja"
 
 #: core/ui/ui_menus.c
 msgctxt "SET_LABEL_KEY_N"
